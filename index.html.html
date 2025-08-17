@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAZ FASHION</title>
+
+  <!-- خطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Tahoma, sans-serif;
+      text-align: center;
+      background: url("https://img.freepik.com/free-photo/blue-denim-texture-background-close-up_53876-142820.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      position: relative;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: -1;
+    }
+
+    .logo { margin-top: 20px; animation: fadeDown 1.2s ease-out; }
+    .logo img {
+      width: 150px; height: 150px;
+      border-radius: 50%; border: 4px solid #fff;
+      object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: transform 0.4s ease;
+    }
+    .logo img:hover { transform: scale(1.08) rotate(-2deg); }
+
+    h1.logo-text {
+      margin: 15px 0 10px;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(40px, 9vw, 60px);
+      font-weight: 900;
+      letter-spacing: 2px; text-transform: uppercase;
+      background: linear-gradient(90deg, #ff416c, #ff4b2b, #ffcc00, #00ff88, #0072ff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      animation: shine 5s linear infinite, fadeDown 1.5s ease-out;
+    }
+
+    h2.subtitle-text {
+      margin: 0 0 20px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(20px, 5vw, 28px);
+      background: linear-gradient(90deg, #00c6ff, #0072ff, #00ff88);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+      animation: shine 5s linear infinite, fadeDown 2s ease-out;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    h2.subtitle-text::before { content: "💼"; font-size: 26px; line-height: 1; }
+
+    .buttons { width: 100%; max-width: 520px; margin: 0 auto 10px; padding: 0 8px; }
+    .button {
+      display: flex; align-items: center; justify-content: center;
+      margin: 10px auto; padding: 12px; width: 90%;
+      color: #fff; text-decoration: none; border-radius: 30px;
+      font-size: clamp(16px, 4vw, 18px); font-weight: 700;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s ease-out forwards;
+      border: 2px solid rgba(255,255,255,0.2);
+      box-shadow: inset 0 0 8px rgba(255,255,255,0.15);
+    }
+    .button:hover { transform: scale(1.07); box-shadow: 0 8px 18px rgba(0,0,0,0.4); }
+    .social-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      margin-inline-end: 10px;
+    }
+    .social-icon img { width: 18px; height: 18px; }
+
+    .whatsapp { background: #25d366; }
+    .call     { background: #34b7f1; }
+    .facebook { background: #1877f2; }
+    .instagram{ background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); }
+    .tiktok   { background: #000; }
+    .twitter  { background: #14171a; }
+    .youtube  { background: #ff0000; }
+    .telegram { background: #0088cc; }
+    .website  { background: #444; }
+    .mapbtn   { background: #2e7d32; }
+
+    .buttons .button:nth-child(1){animation-delay:.05s;}
+    .buttons .button:nth-child(2){animation-delay:.12s;}
+    .buttons .button:nth-child(3){animation-delay:.19s;}
+    .buttons .button:nth-child(4){animation-delay:.26s;}
+    .buttons .button:nth-child(5){animation-delay:.33s;}
+    .buttons .button:nth-child(6){animation-delay:.40s;}
+    .buttons .button:nth-child(7){animation-delay:.47s;}
+    .buttons .button:nth-child(8){animation-delay:.54s;}
+    .buttons .button:nth-child(9){animation-delay:.61s;}
+
+    .info {
+      margin: 20px auto; font-size: clamp(14px, 3.5vw, 17px);
+      line-height: 1.8; background: rgba(0,0,0,0.6);
+      padding: 20px; border-radius: 15px;
+      width: 85%; max-width: 500px; font-weight: 600;
+      animation: fadeDown 2.2s ease-out; text-align: left;
+    }
+    .info p { display: flex; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap;}
+    .info img { width: 20px; height: 20px; }
+    .info p:first-child {
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff416c, #ff4b2b, #ffcc00, #00ff88, #0072ff);
+      background-size: 400% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: gradientMove 8s linear infinite;
+    }
+
+    .map-link, .email-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; margin-top: 8px;
+      background: #2e7d32; border-radius: 20px;
+      font-size: 14px; color: #fff; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .map-link:hover { background: #256b28; }
+    .map-link img { width: 16px; height: 16px; }
+
+    .email-btn { background:#ff5722; margin-inline-start: 10px; }
+    .email-btn:hover { background:#e64a19; }
+    .email-btn img { width:16px; height:16px; }
+
+    @keyframes shine {0%{background-position:0% 50%}100%{background-position:200% 50%}}
+    @keyframes fadeDown {0%{opacity:0;transform:translateY(-30px)}100%{opacity:1;transform:translateY(0)}}
+    @keyframes fadeUp {0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+    @keyframes gradientMove {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes fadeIn {from{opacity:0;}to{opacity:1;}}
+
+    @media (max-width: 480px) {
+      .logo img { width: 120px; height: 120px; }
+      .button { padding: 14px; width: 92%; }
+      .info { text-align: center; }
+      .info p { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <img src="logo.png" alt="Logo" />
+  </div>
+
+  <h1 class="logo-text">BAZ FASHION</h1>
+  <h2 class="subtitle-text">إدارة المبيعات</h2>
+
+  <div class="buttons">
+    <a href="https://wa.me/201225776166" class="button whatsapp" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" /></span>واتساب</a>
+    <a href="tel:01225776166" class="button call"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" /></span>اتصل بنا</a>
+    <a href="https://bazfashion1.wordpress.com" class="button website" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/841/841364.png" /></span>موقعنا الإلكتروني</a>
+    <a href="https://www.facebook.com/baz.jeans.wear/" class="button facebook" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" /></span>فيسبوك</a>
+    <a href="https://www.instagram.com/bazjeanswear/" class="button instagram" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" /></span>إنستغرام</a>
+    <a href="https://www.tiktok.com/@baz.jeans" class="button tiktok" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" /></span>تيكتوك</a>
+    <a href="https://x.com/BAZJeanswear" class="button twitter" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968958.png" /></span>تويتر (X)</a>
+    <a href="https://www.youtube.com/channel/UC9a_j3WA7SH94j-MqRixsEA" class="button youtube" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" /></span>يوتيوب</a>
+    <a href="https://t.me/AlliwaBazJeans" class="button telegram" target="_blank"><span class="social-icon"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" /></span>تيلجرام</a>
+  </div>
+
+  <div class="info">
+    <p>
+      <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Location">
+      محافظة الشرقية - امتداد بلبيس - أنشاص الرمل
+    </p>
+    <!-- زر موقعنا على الخريطة تحت العنوان -->
+    <a href="https://www.google.com/maps?q=30.397444,31.472167" target="_blank" class="map-link">
+      <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Map">
+      موقعنا على الخريطة
+    </a>
+    <p>
+      <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Phone"> 
+      01225776166 - 01211039086 - 01007882701
+    </p>
+    <p>
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email"> 
+      bazjeanswear@gmail.com
+      <a href="mailto:bazjeanswear@gmail.com" class="email-btn">
+        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Mail"> راسلنا
+      </a>
+    </p>
+  </div>
+
+</body>
+</html>
